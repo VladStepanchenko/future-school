@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School of the Future</title>
+<meta name="description" content="An interactive presentation about the School of the Future: smart classrooms, AI, new teaching methods and skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Orbitron:wght@500;700;900&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<noscript><p style="position:relative;z-index:99;padding:2rem">Please enable JavaScript to view this presentation.</p></noscript>
+
+<div class="bg-gradient" aria-hidden="true"></div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- Progress bar -->
+<div class="progress" role="progressbar" aria-label="Presentation progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="progress__bar" id="progressBar"></div>
+</div>
+
+<!-- Top bar -->
+<header class="topbar">
+  <div class="brand grad-text">FUTURE&nbsp;SCHOOL</div>
+  <div class="topbar__right">
+    <button class="counter" id="menuBtn" aria-haspopup="dialog" aria-label="Open slide overview" title="Slide overview"><span aria-hidden="true">☰</span><span id="counter">1 / 10</span></button>
+    <button class="icon-btn" id="themeBtn" aria-label="Switch to light theme" title="Toggle theme">🌙</button>
+    <button class="icon-btn" id="fsBtn" aria-label="Enter fullscreen" title="Fullscreen (F)">⛶</button>
+  </div>
+</header>
+
+<!-- Slides -->
+<main class="deck" id="deck" aria-label="School of the Future presentation">
+
+  <!-- 1. TITLE -->
+  <section class="slide" data-title="Title" aria-roledescription="slide" aria-label="Slide 1: Title">
+    <div class="wrap hero">
+      <div class="orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <span class="eyebrow" data-anim>Interactive presentation</span>
+      <h1 class="grad-text" data-anim>School of the Future</h1>
+      <p class="lead" data-anim>Where technology, creativity and human curiosity meet to reinvent how we learn.</p>
+      <div data-anim><button class="btn" data-go="next">Start the journey <span aria-hidden="true">→</span></button></div>
+      <p class="hint" data-anim>Use ← → keys, scroll, swipe or the buttons below</p>
+    </div>
+  </section>
+
+  <!-- 2. INTRODUCTION -->
+  <section class="slide" data-title="Introduction" aria-roledescription="slide" aria-label="Slide 2: Introduction">
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Why change?</span>
+      <h2 data-anim>The world changed. <span class="grad-text">Schools must too.</span></h2>
+      <p class="lead" data-anim>Classrooms designed for the industrial age cannot prepare students for a world shaped by rapid technology, artificial intelligence and global challenges.</p>
+      <div class="grid g3">
+        <article class="glass card" data-anim><span class="ico" aria-hidden="true">⚡</span><h3>Technology</h3><p>Information is everywhere. The value of school shifts from memorizing facts to using them wisely.</p></article>
+        <article class="glass card" data-anim><span class="ico" aria-hidden="true">🤖</span><h3>Artificial intelligence</h3><p>AI is changing every profession, so students need to learn how to work with it, not against it.</p></article>
+        <article class="glass card" data-anim><span class="ico" aria-hidden="true">🌍</span><h3>Global challenges</h3><p>Climate, health and inequality call for people who can collaborate across borders and disciplines.</p></article>
+      </div>
+      <div class="grid g3 stats" style="margin-top:18px">
+        <div class="glass stat" data-anim><div class="stat__num grad-text" data-count="24" data-suffix="/7">0</div><div class="stat__label">AI tutor support, any time</div></div>
+        <div class="glass stat" data-anim><div class="stat__num grad-text" data-count="1" data-suffix=":1">0</div><div class="stat__label">Personal learning path per student</div></div>
+        <div class="glass stat" data-anim><div class="stat__num grad-text" data-count="100" data-suffix="%">0</div><div class="stat__label">Goal: access to quality education</div></div>
+      </div>
+      <p class="note" data-anim>Figures are illustrative vision targets, not statistics.</p>
+    </div>
+  </section>
+
+  <!-- 3. SMART CLASSROOMS -->
+  <section class="slide" data-title="Smart Classrooms" aria-roledescription="slide" aria-label="Slide 3: Smart Classrooms">
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Learning spaces</span>
+      <h2 data-anim>Smart <span class="grad-text">Classrooms</span></h2>
+      <div class="split">
+        <div class="grid g2" style="align-content:start">
+          <article class="glass card" data-anim><span class="ico" aria-hidden="true">🖥️</span><h3>Interactive whiteboards</h3><p>Touch, annotate and share ideas live with every student's device.</p></article>
+          <article class="glass card" data-anim><span class="ico" aria-hidden="true">📡</span><h3>Internet of Things</h3><p>Connected sensors help manage attendance, energy use and resources.</p></article>
+          <article class="glass card" data-anim><span class="ico" aria-hidden="true">🥽</span><h3>VR &amp; AR</h3><p>Walk through ancient Rome, explore a cell or practice chemistry safely.</p></article>
+          <article class="glass card" data-anim><span class="ico" aria-hidden="true">💡</span><h3>Adaptive environment</h3><p>Lighting and climate adjust automatically to the activity.</p></article>
+        </div>
+        <div class="glass room" id="room" data-anim>
+          <h3>Try it: adaptive classroom</h3>
+          <div class="room__screen" id="roomScreen" aria-hidden="true">FOCUS MODE</div>
+          <div class="room__desks" aria-hidden="true">💻 💻 💻 💻 💻</div>
+          <div class="modes" role="group" aria-label="Classroom mode">
+            <button class="chip" data-mode="focus" aria-pressed="true">Focus</button>
+            <button class="chip" data-mode="relax" aria-pressed="false">Relax</button>
+            <button class="chip" data-mode="present" aria-pressed="false">Presentation</button>
+          </div>
+          <div class="readouts" aria-live="polite">
+            <div class="readout">Lighting<b id="roLight">5000 K cool white</b></div>
+            <div class="readout">Temperature<b id="roTemp">21 °C</b></div>
+            <div class="readout">Air<b id="roAir">Fresh-air boost</b></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. AI IN LEARNING -->
+  <section class="slide" data-title="AI in Learning" aria-roledescription="slide" aria-label="Slide 4: Artificial Intelligence in Learning">
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Artificial intelligence</span>
+      <h2 data-anim>AI in <span class="grad-text">Learning</span></h2>
+      <div class="split">
+        <div class="feature-list">
+          <article class="glass feature" data-anim><span class="ico" aria-hidden="true">🧭</span><div><h3>Personalized learning paths</h3><p>Content, pace and difficulty adapt to what each student already knows.</p></div></article>
+          <article class="glass feature" data-anim><span class="ico" aria-hidden="true">🧑‍🏫</span><div><h3>AI tutors</h3><p>Patient, always-available helpers that explain a concept in many different ways.</p></div></article>
+          <article class="glass feature" data-anim><span class="ico" aria-hidden="true">✅</span><div><h3>Automated feedback</h3><p>Instant hints on practice work free teachers to mentor, coach and inspire.</p></div></article>
+        </div>
+        <div class="glass chat" data-anim role="img" aria-label="Example conversation between a student and an AI tutor">
+          <div class="bubble bubble--user">I don't get fractions. Can you explain them with pizza? 🍕</div>
+          <div class="bubble bubble--ai"><small>AI TUTOR</small>Of course! Cut a pizza into 4 equal slices. Eating 1 slice means you ate ¼ of the pizza. Want to try 2 slices?</div>
+          <div class="bubble bubble--user">That's ½!</div>
+          <div class="bubble bubble--ai"><small>AI TUTOR</small>Exactly right! 🎉 I'm adding a harder level to your path.</div>
+          <div class="path" aria-hidden="true"><span class="done">Numbers</span>→<span class="done">Halves</span>→<span class="now">Fractions</span>→<span>Decimals</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. NEW TEACHING METHODS -->
+  <section class="slide" data-title="Teaching Methods" aria-roledescription="slide" aria-label="Slide 5: New Teaching Methods">
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Pedagogy</span>
+      <h2 data-anim>New <span class="grad-text">Teaching Methods</span></h2>
+      <p class="lead" data-anim>The teacher moves from lecturer to guide, and students move from listeners to creators.</p>
+      <div class="grid g4">
+        <div class="glass card method is-interactive" role="button" tabindex="0" aria-expanded="false" data-anim>
+          <span class="method__num" aria-hidden="true">01</span>
+          <span class="ico" aria-hidden="true">🛠️</span><h3>Project-based learning</h3>
+          <p>Students solve real problems, such as designing a green school garden, and learn many subjects along the way.</p>
+          <div class="method__more"><div><p class="method__example"><strong>Example:</strong> a class designs and pitches a rainwater-saving system for the schoolyard.</p></div></div>
+          <span class="method__toggle" aria-hidden="true">Show example +</span>
+        </div>
+        <div class="glass card method is-interactive" role="button" tabindex="0" aria-expanded="false" data-anim>
+          <span class="method__num" aria-hidden="true">02</span>
+          <span class="ico" aria-hidden="true">🎮</span><h3>Gamification</h3>
+          <p>Quests, badges and levels turn effort into motivation and mistakes into learning.</p>
+          <div class="method__more"><div><p class="method__example"><strong>Example:</strong> a history unit becomes a quest, and every solved mission earns a badge.</p></div></div>
+          <span class="method__toggle" aria-hidden="true">Show example +</span>
+        </div>
+        <div class="glass card method is-interactive" role="button" tabindex="0" aria-expanded="false" data-anim>
+          <span class="method__num" aria-hidden="true">03</span>
+          <span class="ico" aria-hidden="true">🔄</span><h3>Flipped classroom</h3>
+          <p>Theory is studied at home; class time is for discussion, practice and help.</p>
+          <div class="method__more"><div><p class="method__example"><strong>Example:</strong> students watch a 10-minute video on fractions at home, then solve problems together in class.</p></div></div>
+          <span class="method__toggle" aria-hidden="true">Show example +</span>
+        </div>
+        <div class="glass card method is-interactive" role="button" tabindex="0" aria-expanded="false" data-anim>
+          <span class="method__num" aria-hidden="true">04</span>
+          <span class="ico" aria-hidden="true">🤝</span><h3>Collaboration</h3>
+          <p>Teams, peer teaching and cross-school projects build communication and empathy.</p>
+          <div class="method__more"><div><p class="method__example"><strong>Example:</strong> two schools in different countries co-write a report about local climate.</p></div></div>
+          <span class="method__toggle" aria-hidden="true">Show example +</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SKILLS OF THE FUTURE -->
+  <section class="slide" data-title="Skills" aria-roledescription="slide" aria-label="Slide 6: Skills of the Future">
+    <div class="wrap">
+      <span class="eyebrow" data-anim>What students need</span>
+      <h2 data-anim>Skills of the <span class="grad-text">Future</span></h2>
+      <p class="lead" data-anim>Knowledge expires quickly. These skills help students keep learning for life.</p>
+      <div class="grid g5" id="skills">
+        <article class="glass skill" data-anim>
+          <div class="skill__head"><span class="ico" aria-hidden="true">🧠</span><h3>Critical thinking</h3></div>
+          <div class="skill__meter"><div class="bar" aria-hidden="true"><i style="--v:95%"></i></div><span class="skill__pct" data-count="95" data-suffix="%">0%</span></div>
+          <p>Question, analyze and decide with evidence.</p>
+        </article>
+        <article class="glass skill" data-anim>
+          <div class="skill__head"><span class="ico" aria-hidden="true">🎨</span><h3>Creativity</h3></div>
+          <div class="skill__meter"><div class="bar" aria-hidden="true"><i style="--v:92%"></i></div><span class="skill__pct" data-count="92" data-suffix="%">0%</span></div>
+          <p>Generate original ideas and solutions.</p>
+        </article>
+        <article class="glass skill" data-anim>
+          <div class="skill__head"><span class="ico" aria-hidden="true">💻</span><h3>Digital literacy</h3></div>
+          <div class="skill__meter"><div class="bar" aria-hidden="true"><i style="--v:90%"></i></div><span class="skill__pct" data-count="90" data-suffix="%">0%</span></div>
+          <p>Use tools and AI safely and responsibly.</p>
+        </article>
+        <article class="glass skill" data-anim>
+          <div class="skill__head"><span class="ico" aria-hidden="true">💛</span><h3>Emotional intelligence</h3></div>
+          <div class="skill__meter"><div class="bar" aria-hidden="true"><i style="--v:88%"></i></div><span class="skill__pct" data-count="88" data-suffix="%">0%</span></div>
+          <p>Understand yourself and care for others.</p>
+        </article>
+        <article class="glass skill" data-anim>
+          <div class="skill__head"><span class="ico" aria-hidden="true">👥</span><h3>Teamwork</h3></div>
+          <div class="skill__meter"><div class="bar" aria-hidden="true"><i style="--v:93%"></i></div><span class="skill__pct" data-count="93" data-suffix="%">0%</span></div>
+          <p>Achieve more together than alone.</p>
+        </article>
+      </div>
+      <p class="note" data-anim>Bars show an illustrative importance index, not measured data.</p>
+    </div>
+  </section>
+
+  <!-- 7. TIMELINE -->
+  <section class="slide" data-title="Timeline" aria-roledescription="slide" aria-label="Slide 7: Evolution of School">
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Past → Future</span>
+      <h2 data-anim>Evolution of <span class="grad-text">School</span></h2>
+      <p class="lead" data-anim>Select a milestone to explore how learning has changed.</p>
+      <div class="timeline" data-anim>
+        <div class="timeline__track">
+          <div class="timeline__line" aria-hidden="true"></div>
+          <div class="timeline__fill" id="tlFill" aria-hidden="true"></div>
+          <div class="timeline__points" id="tlPoints"></div>
+        </div>
+      </div>
+      <div class="glass tl-detail" id="tlDetail" aria-live="polite" data-anim></div>
+    </div>
+  </section>
+
+  <!-- 8. CHALLENGES & SOLUTIONS -->
+  <section class="slide" data-title="Challenges" aria-roledescription="slide" aria-label="Slide 8: Challenges and Solutions">
+    <div class="wrap">
+      <span class="eyebrow" data-anim>Being realistic</span>
+      <h2 data-anim>Challenges &amp; <span class="grad-text">Solutions</span></h2>
+      <p class="lead" data-anim>Every revolution brings risks. Click or tap a card to flip it and reveal a solution.</p>
+      <div class="grid g4" id="flips">
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" data-anim>
+          <div class="flip__inner">
+            <div class="flip__face flip__front"><span class="flip__tag">Challenge</span><h3 class="flip__title"><span class="ico" aria-hidden="true">📶</span>Digital divide</h3><p>Not every student has a device or a reliable connection at home.</p><span class="flip__tap" aria-hidden="true">Flip for solution ↻</span></div>
+            <div class="flip__face flip__back"><span class="flip__tag">Solution</span><h3 class="flip__title">Equal access</h3><p>Device lending, public connectivity programs, offline-friendly content and well-equipped school labs.</p><span class="flip__tap" aria-hidden="true">Flip back ↺</span></div>
+          </div>
+        </div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" data-anim>
+          <div class="flip__inner">
+            <div class="flip__face flip__front"><span class="flip__tag">Challenge</span><h3 class="flip__title"><span class="ico" aria-hidden="true">🔒</span>Data privacy</h3><p>Learning platforms collect sensitive information about children.</p><span class="flip__tap" aria-hidden="true">Flip for solution ↻</span></div>
+            <div class="flip__face flip__back"><span class="flip__tag">Solution</span><h3 class="flip__title">Privacy by design</h3><p>Collect only what is needed, encrypt it, be transparent and give families control over their data.</p><span class="flip__tap" aria-hidden="true">Flip back ↺</span></div>
+          </div>
+        </div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" data-anim>
+          <div class="flip__inner">
+            <div class="flip__face flip__front"><span class="flip__tag">Challenge</span><h3 class="flip__title"><span class="ico" aria-hidden="true">👩‍🏫</span>Teacher training</h3><p>Teachers need time and support to use new tools with confidence.</p><span class="flip__tap" aria-hidden="true">Flip for solution ↻</span></div>
+            <div class="flip__face flip__back"><span class="flip__tag">Solution</span><h3 class="flip__title">Continuous growth</h3><p>Ongoing professional development, peer mentoring and teachers helping to shape the tools.</p><span class="flip__tap" aria-hidden="true">Flip back ↺</span></div>
+          </div>
+        </div>
+        <div class="flip" role="button" tabindex="0" aria-pressed="false" data-anim>
+          <div class="flip__inner">
+            <div class="flip__face flip__front"><span class="flip__tag">Challenge</span><h3 class="flip__title"><span class="ico" aria-hidden="true">⏳</span>Screen time</h3><p>Too much time on screens can harm focus, sleep and wellbeing.</p><span class="flip__tap" aria-hidden="true">Flip for solution ↻</span></div>
+            <div class="flip__face flip__back"><span class="flip__tag">Solution</span><h3 class="flip__title">Balanced learning</h3><p>Blend digital and hands-on activities, outdoor time, breaks and clear healthy-use guidelines.</p><span class="flip__tap" aria-hidden="true">Flip back ↺</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. QUIZ -->
+  <section class="slide" data-title="Quiz" aria-roledescription="slide" aria-label="Slide 9: Interactive Quiz">
+    <div class="wrap">
+      <div style="text-align:center">
+        <span class="eyebrow" data-anim>Test yourself</span>
+        <h2 data-anim>Interactive <span class="grad-text">Quiz</span></h2>
+      </div>
+      <div class="glass quiz" id="quiz" data-anim>
+        <div id="quizMain">
+          <div class="quiz__head"><span id="qNum">Question 1 / 5</span><span id="qScore">Score: 0</span></div>
+          <div class="quiz__bar" aria-hidden="true"><i id="qBar"></i></div>
+          <h3 id="qText"></h3>
+          <div class="opts" id="qOpts" role="group" aria-labelledby="qText"></div>
+          <p class="feedback" id="qFeedback" aria-live="polite"></p>
+          <div class="quiz__foot"><button class="btn" id="qNext" hidden>Next question →</button></div>
+        </div>
+        <div class="result" id="qResult" hidden>
+          <div class="result__score grad-text" id="rScore">0 / 5</div>
+          <h3 id="rTitle"></h3>
+          <p id="rText"></p>
+          <button class="btn" id="qRestart">Try again ↻</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. CONCLUSION -->
+  <section class="slide" data-title="Thank you" aria-roledescription="slide" aria-label="Slide 10: Conclusion">
+    <div class="wrap final">
+      <span class="eyebrow" data-anim>Conclusion</span>
+      <h2 class="grad-text" data-anim>Thank You!</h2>
+      <p class="lead" style="margin-inline:auto" data-anim>The school of the future is not only about technology. It is about giving every learner the tools, skills and confidence to shape tomorrow.</p>
+      <div class="takeaways" data-anim>
+        <span>🏫 Smart spaces</span><span>🤖 Human + AI</span><span>🛠️ Learning by doing</span><span>🌱 Skills for life</span><span>⚖️ Equal access</span>
+      </div>
+      <div class="cta" data-anim>
+        <button class="btn" data-go="first">↻ Watch again</button>
+        <button class="btn btn--ghost" data-go="quiz">Retake the quiz</button>
+      </div>
+      <p class="hint" data-anim>Which small change would you make in your own school tomorrow?</p>
+    </div>
+  </section>
+</main>
+
+<!-- Slide overview (opened with the counter button) -->
+<div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Slide overview" hidden>
+  <div class="overview__panel">
+    <div class="overview__head"><h2 class="grad-text">All slides</h2><button class="icon-btn" id="ovClose" aria-label="Close overview">✕</button></div>
+    <div class="overview__list" id="ovList"></div>
+  </div>
+</div>
+
+<!-- Bottom navigation -->
+<nav class="bottombar" aria-label="Slide navigation">
+  <button class="icon-btn" id="prevBtn" aria-label="Previous slide">←</button>
+  <div class="dots" id="dots"></div>
+  <button class="icon-btn" id="nextBtn" aria-label="Next slide">→</button>
+</nav>
+
+<script src="script.js"></script>
+</body>
+</html>
